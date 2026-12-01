@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="90" fill="#263d30"/>
+  <path d="M100 270 Q256 80 412 270 L390 350 H122Z" fill="#f7f6f1"/>
+  <path d="M110 270 H402 M130 300 H382 M150 330 H362" stroke="#c49a4b" stroke-width="12" fill="none"/>
+  <path d="M220 350 V270 H292 V350" fill="#c49a4b"/>
+  <text x="256" y="420" text-anchor="middle" font-size="48" font-weight="bold" fill="#c49a4b">UB</text>
+</svg>

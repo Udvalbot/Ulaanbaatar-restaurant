@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>モンゴル料理 ウランバートル</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+<header>
+  <h2>ULAANBAATAR</h2>
+</header>
+<section class="hero">
+  <h1>本場モンゴルの味を東京で</h1>
+  <p>両国で楽しむ本格モンゴル料理</p>
+  <a href="#menu">メニューを見る</a>
+</section>
+<section id="menu">
+  <h2>おすすめ料理</h2>
+  <div class="foods">
+    <div class="food">
+      <img src="https://ulaanbaatar-ryogoku.com/img/special1.jpg" alt="ボーズ">
+      <h3>ボーズ</h3>
+    </div>
+    <div class="food">
+      <img src="https://ulaanbaatar-ryogoku.com/img/special2.jpg" alt="モンゴルスープ">
+      <h3>モンゴル風肉スープ</h3>
+    </div>
+    <div class="food">
+      <img src="https://ulaanbaatar-ryogoku.com/img/special3.jpg" alt="ゆで肉">
+      <h3>モンゴル風ゆで肉</h3>
+    </div>
+  </div>
+  <a href="https://ulaanbaatar-ryogoku.com/" target="_blank">
+    公式メニューはこちら
+  </a>
+</section>
+<section id="about">
+  <h2>店舗情報</h2>
+  <p>モンゴル料理 ウランバートル</p>
+  <p>東京都墨田区両国3-22-11 2F</p>
+  <p>電話番号：03-6411-4298</p>
+  <a href="tel:0364114298">電話する</a>
+  <a href="https://www.google.com/maps/search/?api=1&query=東京都墨田区両国3-22-11"
+     target="_blank">Googleマップ</a>
+</section>
+<footer>
+  ULAANBAATAR RESTAURANT
+</footer>
+<script src="app.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function() {
+    navigator.serviceWorker.register("./sw.js");
+  });
+}
+</script>
+</body>
+</html>
