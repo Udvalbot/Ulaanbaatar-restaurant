@@ -2,59 +2,286 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>モンゴル料理 ウランバートル</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123d30">
+  <title>モンゴル料理 ULAANBAATAR</title>
   <link rel="stylesheet" href="style.css">
   <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg">
+  <style>
+    .quick-menu svg,
+    .bottom-nav svg {
+      width: 26px;
+      height: 26px;
+      display: block;
+      margin: 0 auto 7px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  </style>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="icon-home" viewBox="0 0 24 24">
+    <path d="M3 10L12 3L21 10"/>
+    <path d="M5 9V21H19V9"/>
+    <path d="M9 21V14H15V21"/>
+  </symbol>
+  <symbol id="icon-menu" viewBox="0 0 24 24">
+    <path d="M4 3V9C4 13 10 13 10 9V3"/>
+    <path d="M7 3V21"/>
+    <path d="M17 3C13 6 13 12 17 12H19V3Z"/>
+    <path d="M19 12V21"/>
+  </symbol>
+  <symbol id="icon-calendar" viewBox="0 0 24 24">
+    <rect x="3" y="5" width="18" height="16" rx="2"/>
+    <path d="M7 3V7M17 3V7M3 10H21"/>
+    <path d="M8 14H10M14 14H16M8 17H10"/>
+  </symbol>
+  <symbol id="icon-map" viewBox="0 0 24 24">
+    <path d="M20 10C20 16 12 22 12 22S4 16 4 10 A8 8 0 1 1 20 10Z"/>
+    <circle cx="12" cy="10" r="3"/>
+  </symbol>
+  <symbol id="icon-info" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9"/>
+    <path d="M12 11V17"/>
+    <circle cx="12" cy="7" r="0.7"/>
+  </symbol>
+</svg>
 <header>
-  <h2>ULAANBAATAR</h2>
+  <div class="logo">
+    <span>ULAANBAATAR</span>
+    <small>MONGOLIAN RESTAURANT</small>
+  </div>
 </header>
-<section class="hero">
-  <h1>本場モンゴルの味を東京で</h1>
-  <p>両国で楽しむ本格モンゴル料理</p>
-  <a href="#menu">メニューを見る</a>
+<main>
+<section id="home" class="hero">
+  <div class="hero-content">
+    <p class="subtitle">
+      MONGOLIAN RESTAURANT
+    </p>
+    <h1>
+      本場モンゴルの味を<br>
+      東京で
+    </h1>
+    <p>
+      両国で楽しむ本格モンゴル料理
+    </p>
+    <a href="#menu" class="gold-button">
+      メニューを見る &rarr;
+    </a>
+  </div>
 </section>
-<section id="menu">
+<div class="quick-menu">
+  <a href="#menu">
+    <svg aria-hidden="true">
+      <use href="#icon-menu"></use>
+    </svg>
+    メニュー
+  </a>
+  <a href="#reservation">
+    <svg aria-hidden="true">
+      <use href="#icon-calendar"></use>
+    </svg>
+    ご予約
+  </a>
+  <a href="#access">
+    <svg aria-hidden="true">
+      <use href="#icon-map"></use>
+    </svg>
+    アクセス
+  </a>
+  <a href="#about">
+    <svg aria-hidden="true">
+      <use href="#icon-info"></use>
+    </svg>
+    店舗紹介
+  </a>
+</div>
+<section id="menu" class="section">
+  <p class="english-title">
+    OUR MENU
+  </p>
   <h2>おすすめ料理</h2>
-  <div class="foods">
-    <div class="food">
-      <img src="https://ulaanbaatar-ryogoku.com/img/special1.jpg" alt="ボーズ">
-      <h3>ボーズ</h3>
-    </div>
-    <div class="food">
-      <img src="https://ulaanbaatar-ryogoku.com/img/special2.jpg" alt="モンゴルスープ">
-      <h3>モンゴル風肉スープ</h3>
-    </div>
-    <div class="food">
-      <img src="https://ulaanbaatar-ryogoku.com/img/special3.jpg" alt="ゆで肉">
-      <h3>モンゴル風ゆで肉</h3>
+  <p class="section-text">
+    モンゴルの伝統料理をお楽しみください
+  </p>
+  <div class="categories">
+    <button type="button" class="category active" data-category="all">
+      すべて
+    </button>
+    <button type="button" class="category" data-category="meat">
+      肉料理
+    </button>
+    <button type="button" class="category" data-category="soup">
+      スープ
+    </button>
+    <button type="button" class="category" data-category="light">
+      軽食
+    </button>
+  </div>
+  <div id="food-list" class="food-list"></div>
+</section>
+<section id="about" class="about section">
+  <p class="english-title">
+    ABOUT US
+  </p>
+  <h2>モンゴルの食文化</h2>
+  <p>
+    モンゴルの伝統料理を通して、
+    モンゴルの文化と魅力をお届けします。
+    東京・両国で本場の味をお楽しみください。
+  </p>
+</section>
+<section id="reservation" class="section">
+  <p class="english-title">
+    RESERVATION
+  </p>
+  <h2>ご予約</h2>
+  <p class="section-text">
+    ご予約内容をご入力ください。
+  </p>
+  <form id="reservation-form">
+    <label for="customer-name">
+      お名前
+    </label>
+    <input
+      id="customer-name"
+      type="text"
+      placeholder="お名前を入力"
+      required
+    >
+    <label for="date">
+      ご希望日
+    </label>
+    <input
+      id="date"
+      type="date"
+      required
+    >
+    <label for="time">
+      ご希望時間
+    </label>
+    <input
+      id="time"
+      type="time"
+      required
+    >
+    <label for="people">
+      人数
+    </label>
+    <select id="people">
+      <option>1名</option>
+      <option selected>2名</option>
+      <option>3名</option>
+      <option>4名</option>
+      <option>5名</option>
+      <option>6名</option>
+      <option>7名以上</option>
+    </select>
+    <button type="submit" class="green-button">
+      予約内容を確認する
+    </button>
+    <small class="notice">
+      ※ 学校制作のデモ機能です。
+      実際の予約は送信されません。
+    </small>
+  </form>
+</section>
+<section id="access" class="section access">
+  <p class="english-title">
+    ACCESS
+  </p>
+  <h2>店舗情報・アクセス</h2>
+  <div class="store-card">
+    <h3>
+      モンゴル料理 ウランバートル
+    </h3>
+    <p>
+      <strong>住所：</strong>
+      東京都墨田区・両国
+    </p>
+    <p>
+      <strong>最寄り駅：</strong>
+      両国駅
+    </p>
+    <p>
+      営業時間・電話番号は店舗情報をご確認ください。
+    </p>
+    <iframe
+      title="店舗周辺地図"
+      src="https://maps.google.com/maps?q=モンゴル料理ウランバートル両国&amp;output=embed"
+      loading="lazy">
+    </iframe>
+    <a
+      class="green-button"
+      href="https://www.google.com/maps/search/?api=1&amp;query=モンゴル料理ウランバートル両国"
+      target="_blank"
+      rel="noopener">
+      Googleマップで開く &rarr;
+    </a>
+  </div>
+</section>
+</main>
+<footer>
+  <h3>ULAANBAATAR</h3>
+  <p>MONGOLIAN RESTAURANT</p>
+  <small>
+    &copy; 2026 ULAANBAATAR School Project
+  </small>
+</footer>
+<nav class="bottom-nav">
+  <a href="#home" class="nav-link active">
+    <svg aria-hidden="true">
+      <use href="#icon-home"></use>
+    </svg>
+    ホーム
+  </a>
+  <a href="#menu" class="nav-link">
+    <svg aria-hidden="true">
+      <use href="#icon-menu"></use>
+    </svg>
+    メニュー
+  </a>
+  <a href="#reservation" class="nav-link">
+    <svg aria-hidden="true">
+      <use href="#icon-calendar"></use>
+    </svg>
+    ご予約
+  </a>
+  <a href="#access" class="nav-link">
+    <svg aria-hidden="true">
+      <use href="#icon-map"></use>
+    </svg>
+    アクセス
+  </a>
+</nav>
+<div id="modal" class="modal" hidden>
+  <div class="modal-content">
+    <button
+      id="close-modal"
+      class="close-button"
+      type="button"
+      aria-label="閉じる">
+      &times;
+    </button>
+    <img id="modal-image" alt="">
+    <div class="modal-body">
+      <h2 id="modal-name"></h2>
+      <p id="modal-description"></p>
+      <p id="modal-price"></p>
+      <button
+        id="modal-reserve"
+        class="green-button"
+        type="button">
+        ご予約へ進む
+      </button>
     </div>
   </div>
-  <a href="https://ulaanbaatar-ryogoku.com/" target="_blank">
-    公式メニューはこちら
-  </a>
-</section>
-<section id="about">
-  <h2>店舗情報</h2>
-  <p>モンゴル料理 ウランバートル</p>
-  <p>東京都墨田区両国3-22-11 2F</p>
-  <p>電話番号：03-6411-4298</p>
-  <a href="tel:0364114298">電話する</a>
-  <a href="https://www.google.com/maps/search/?api=1&query=東京都墨田区両国3-22-11"
-     target="_blank">Googleマップ</a>
-</section>
-<footer>
-  ULAANBAATAR RESTAURANT
-</footer>
+</div>
 <script src="app.js"></script>
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function() {
-    navigator.serviceWorker.register("./sw.js");
-  });
-}
-</script>
 </body>
 </html>
